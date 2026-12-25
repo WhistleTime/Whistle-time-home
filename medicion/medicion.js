@@ -1,7 +1,7 @@
 // Medición de visitas de la landing: sin cookies, sin grabar la pantalla y sin leer el formulario.
 // Interruptor general: con TOKEN vacío no se carga ni se envía nada.
 {
-const TOKEN = ''; // Project token (phc_…) del proyecto de PostHog. Es público por diseño: solo permite enviar eventos.
+const TOKEN = 'phc_w5G4tXmsWUdBVvp52EncLPxuPYv9uKzJRPQbbd2dwuD6'; // Project token (phc_…) del proyecto de PostHog. Es público por diseño: solo permite enviar eventos.
 const SITIO = 'whistletime.com.mx', EVENTOS = ['$pageview', '$pageleave', 'pedir_demo', 'formulario_completo', 'whatsapp_formulario', 'llamar'];
 const noQuiere = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';
 if (TOKEN && location.hostname === SITIO && !noQuiere) {
