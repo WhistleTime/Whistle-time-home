@@ -1,6 +1,11 @@
 // Piezas sin estilo que comparten las propuestas navideñas: logo, textos reales del producto y motor de scroll.
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
-const RM = matchMedia('(prefers-reduced-motion:reduce)').matches;
+// Dos modos. Completo: las escenas avanzan con el scroll. Suave (RM): el que toca si el teléfono pide reducir movimiento;
+// los dibujos siguen vivos y responden al dedo, pero sin zoom ni desplazamientos grandes. La persona puede cambiarlo y se recuerda.
+const PIDE_SUAVE = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const MOV = (() => { const u = (/[?&]mov=(todo|suave)/.exec(location.search) || [])[1]; try { return u || localStorage.getItem('wt-mov'); } catch (e) { return u; } })();
+const RM = MOV === 'suave' || (PIDE_SUAVE && MOV !== 'todo');
+function cambiaMov(m) { let ok = false; try { localStorage.setItem('wt-mov', m); ok = true; } catch (e) {} if (ok && !/[?&]mov=/.test(location.search)) { scrollTo(0, 0); location.reload(); } else location.search = '?mov=' + m; }
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mez = (a, b, t) => a + (b - a) * t, tramo = (p, a, b) => cl((p - a) / (b - a));
 const E = { sale: t => 1 - Math.pow(1 - t, 4), entra: t => t * t * t, ambos: t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, reb: t => 1 + 2.9 * Math.pow(t - 1, 3) + 1.9 * Math.pow(t - 1, 2) };
 document.body.classList.add(RM ? 'rm' : 'mov');
@@ -32,7 +37,7 @@ const PROMESAS = ['Precio congelado mientras sigas con nosotros.', 'Cargamos equ
 const TABLA = [['Atlético Comal', 15, '#C4262E'], ['Dragones de la Barranca', 14, '#0F8A5F'], ['Real Papalote', 13, '#C2185B'], ['Maquinitas FC', 12, '#E0A800'], ['Deportivo Relámpago', 7, '#2456B8']];
 const dudasHTML = () => FAQ.map((f, i) => `<details${i ? '' : ' open'}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
 const calcHTML = () => `<div class="calc"><label for="c-eq"><span>¿Cuántos equipos tiene tu liga?</span><b data-eq>12</b></label><input id="c-eq" type="range" min="4" max="30" value="12"><p><span data-pa></span> partidos a ida y vuelta</p><p class="tot"><span data-to></span> la temporada completa</p></div>`;
-const pieHTML = () => `<footer class="pie"><a href="#inicio" class="lgp" aria-label="Whistle Time, inicio">${logo()}</a><p>App para ligas de fútbol amateur. Hecha en México.</p><a href="/privacidad/">Aviso de privacidad</a><a href="tel:+523331018527">33 3101 8527</a></footer>`;
+const pieHTML = () => `<footer class="pie"><a href="#inicio" class="lgp" aria-label="Whistle Time, inicio">${logo()}</a><p>App para ligas de fútbol amateur. Hecha en México.</p><a href="/privacidad/">Aviso de privacidad</a><a href="tel:+523331018527">33 3101 8527</a>${RM || PIDE_SUAVE ? `<button type="button" class="bmov" data-mov="${RM ? 'todo' : 'suave'}">${RM ? 'Encender todas las animaciones' : 'Bajar el movimiento'}</button>` : ''}</footer>`;
 const cta = (t, c = '') => `<a class="btn ${c}" target="_blank" rel="noopener" href="${WA}">${t}</a>`;
 
 /* Motor: escena(el, (p, t) => …) recibe el avance 0 a 1 con inercia */
