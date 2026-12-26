@@ -37,7 +37,7 @@
   <div class="marco">
     <a href="/"><img src="/img/logo-blanco.svg" alt="Whistle Time" style="height:32px;margin-bottom:1rem"></a>
     <h1>Aviso de privacidad</h1>
-    <p>App Whistle Time · Última actualización: 12 de diciembre de 2026</p>
+    <p>App Whistle Time · Última actualización: 26 de diciembre de 2026</p>
   </div>
 </header>
 
@@ -67,7 +67,7 @@
     <h2>Aviso de privacidad simplificado</h2>
     <p><strong>SAURIC</strong> («Whistle Time»), con domicilio en Guadalajara, Jalisco, es responsable de los datos personales que se tratan en la app Whistle Time, que usan las ligas de fútbol amateur para operar sus partidos.</p>
     <p>Usamos tu nombre, apellidos, fecha de nacimiento, fotografía, equipo, número y estadísticas de juego (goles, tarjetas y sanciones), así como el nombre y correo de las cuentas de Presidente, Delegado y Árbitro, para: <strong>registrar jugadores y emitir sus credenciales, verificar su identidad en la cancha, capturar y firmar actas, publicar dentro de la app resultados, tablas y goleo, y dar acceso seguro a la app</strong>. No tratamos datos sensibles ni usamos tus datos para publicidad. Además, si no lo apagas en Perfil, medimos de forma seudónima cómo se usa la app para mejorarla.</p>
-    <p>Tus datos se guardan en servidores de Supabase en Estados Unidos; las fallas y el uso de la app se registran con Sentry y PostHog, también en Estados Unidos. No los vendemos ni los compartimos con terceros fuera de la liga, salvo cuando una ley o una autoridad lo exija.</p>
+    <p>Tus datos se guardan en servidores de Supabase en Estados Unidos; las fallas y el uso de la app se registran con Sentry y PostHog, también en Estados Unidos. Si activas los avisos, Google (Firebase) recibe un identificador de tu teléfono para enviarlos. Algunas ligas tienen jugadores menores de edad: sus datos se tratan solo con el consentimiento de su madre, padre o tutor. No los vendemos ni los compartimos con terceros fuera de la liga, salvo cuando una ley o una autoridad lo exija.</p>
     <p>Puedes ejercer tus derechos de acceso, rectificación, cancelación y oposición escribiendo por WhatsApp al <a href="https://wa.me/523331018527">33 3101 8527</a>. Consulta el aviso integral abajo.</p>
   </section>
 
@@ -93,12 +93,15 @@
     </ul>
     <h3>Presidente, Delegados y Árbitros (cuentas de la app)</h3>
     <ul>
-      <li>Nombre, correo electrónico, rol y liga a la que pertenecen.</li>
+      <li>Nombre, correo electrónico, teléfono (si la liga lo captura), rol y liga a la que pertenecen.</li>
       <li>Contraseña (se guarda cifrada; nadie puede leerla).</li>
       <li>Firma trazada en el teléfono (árbitros, al cerrar el acta).</li>
       <li>Datos técnicos del teléfono: un identificador del dispositivo, la plataforma (Android o iOS), la versión de la app y el registro de acciones hechas en la app (bitácora), para seguridad e integridad de las actas.</li>
       <li>Datos de uso de la app (si no lo apagas en Perfil): qué pantallas abres, cuánto tiempo, y acciones como registrar un evento o enviar un acta, ligados a tu identificador interno, tu rol y tu liga. Para Presidente, Delegados y Árbitros, también grabaciones de la pantalla con todos los textos e imágenes tapados y sin la firma. No incluyen tu nombre, correo, fotos, ubicación ni el contenido de las actas.</li>
     </ul>
+    <h3 id="menores">Menores de edad</h3>
+    <p>Algunas ligas tienen categorías con jugadores menores de 18 años. Sus datos se tratan solo con el consentimiento de su madre, padre o tutor, que la liga recaba y registra. De quien otorga el consentimiento guardamos su nombre, sus datos de contacto, la fecha, la versión del aviso y, si la liga lo sube, el formato firmado.</p>
+    <p>Sin ese consentimiento, el menor no puede tener cuenta de jugador y su foto no se muestra a los demás miembros de la liga. El portal público no muestra nombres ni fotos de jugadores. El tutor puede revocar su consentimiento con la liga o con nosotros; al hacerlo se suspende la cuenta del menor.</p>
     <h3>Datos sensibles</h3>
     <p>No pedimos ni tratamos datos personales sensibles (salud, origen étnico, creencias, preferencia sexual, datos biométricos, etc.). Por eso, al anotar un motivo de baja, la liga debe escribir solo un motivo general (por ejemplo, «baja voluntaria» o «lesión») sin detalles médicos.</p>
     <h3>Datos financieros</h3>
@@ -136,10 +139,11 @@
       <tbody>
         <tr><td>Supabase, Inc.</td><td>Base de datos, cuentas, fotografías y funciones del servidor</td><td>Todos los datos descritos en este aviso</td><td>Estados Unidos</td></tr>
         <tr><td>PostHog, Inc.</td><td>Medir el uso de la app (finalidad secundaria)</td><td>Identificador interno, rol y liga del usuario, modelo y sistema del teléfono, versión de la app, pantallas abiertas y acciones en la app sin datos de las actas. Para Presidente, Delegados y Árbitros, grabaciones de pantalla con todo texto e imagen tapado y sin la firma. Sin nombres, correos, fotos ni ubicación. No guarda la dirección IP</td><td>Estados Unidos</td></tr>
+        <tr><td>Google LLC (Firebase Cloud Messaging)</td><td>Enviar los avisos al teléfono de quien los activa</td><td>Un identificador del dispositivo</td><td>Estados Unidos</td></tr>
         <tr><td>Functional Software, Inc. (Sentry)</td><td>Reporte de fallas de la app</td><td>Identificador interno y rol del usuario, modelo y sistema del teléfono, versión de la app y la descripción técnica de la falla. Sin nombres, correos, fotos ni contenido de actas. No guarda la dirección IP</td><td>Estados Unidos</td></tr>
       </tbody>
     </table>
-    <p class="nota">Las tiendas de aplicaciones (Google Play y App Store) distribuyen la app y tratan datos conforme a sus propios avisos. Cuando sumemos un proveedor nuevo que reciba datos personales (por ejemplo, para notificaciones), lo agregaremos aquí antes de usarlo.</p>
+    <p class="nota">Las tiendas de aplicaciones (Google Play y App Store) distribuyen la app y tratan datos conforme a sus propios avisos. Cuando sumemos un proveedor nuevo que reciba datos personales, lo agregaremos aquí antes de usarlo.</p>
   </section>
 
   <section id="transferencias">
